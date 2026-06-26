@@ -1,0 +1,474 @@
+/**
+ * Page name: Toyota Supra Legend Template
+ * Copyright 2026
+ * UI Redesign: GR Racing Red & Track Asphalt Theme
+ * Interactive Elements Enhancement: Racing Telemetry Style with Balanced Contrasts
+ */
+ 
+/*------------------------------------*\
+    Globel - 保持不變
+\*------------------------------------*/
+*{
+	box-sizing: border-box;
+	position: relative;
+}
+html,body{
+	font-family: '微軟正黑體', arial;
+	background-color: #0f1013; /* 預設背景改為賽道極深灰 */
+}
+h1,h2,h3,h4,h5,h6,p{
+	padding: 0;
+	margin: 0;
+}
+ul{
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+a{
+	text-decoration: none;
+	color: #333;
+	outline: none;
+}
+
+/*------------------------------------*\
+    Layout - 結構排版完全不變
+\*------------------------------------*/
+.container{
+	max-width: 1200px;
+	margin: 0 auto;
+	height: 100%;
+	padding-right: 16px;
+	padding-left: 16px;
+}
+.row{
+	margin-left: -16px;
+	margin-right: -16px;
+}
+.row:after{
+	content: '';
+	display: block;
+	clear: both;
+}
+.col-lg-6,.col-lg-4,.col-lg-3,.col-md-6,.col-md-12,.col-sm-12{
+	float: left;
+	padding-left: 16px;
+	padding-right: 16px;
+}
+.col-lg-6{ width: 50%; }
+.col-lg-4{ width: 33.3333333%; }
+.col-lg-3{ width: 25%; }
+@media (max-width: 768px){
+	.col-md-6{ width: 50%; }
+	.col-md-12{ width: 100%; }
+}
+@media (max-width: 576px){
+	.col-sm-12{ width: 100%; }
+}
+
+/*------------------------------------*\
+    Components - 互動物件全面賽車化
+\*------------------------------------*/
+
+/* btn - 注入賽車的速度切角與尾燈發光感 */
+.btn{
+	display: inline-block;
+	font-size: 14px;
+	text-transform: uppercase;
+	letter-spacing: 1.5px;
+	font-weight: bold;
+	line-height: 24px;
+	padding: 6px 20px;
+	border: 1px solid #fff;
+	color: #fff;
+	border-radius: 2px; /* 更硬朗的微小圓角 */
+	transform: skewX(-6deg); /* 賽車速度感斜切 */
+	transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+	cursor: pointer;
+	outline: none;
+}
+.btn span, .btn a {
+	display: inline-block;
+	transform: skewX(6deg); /* 反向校正文字防止變形 */
+}
+.btn.btn-lg{
+	padding: 10px 36px;
+	font-size: 16px;
+}
+
+/* 主要按鈕：TOYOTA GR 經典純正賽道紅 + 懸停雷射尾燈光暈 */
+.btn.btn-primary{
+	background-color: #e60012;
+	border: 1px solid #e60012;
+	color: #fefefe;
+	box-shadow: 0 4px 15px rgba(230, 0, 18, 0.3);
+}
+.btn.btn-primary:hover{
+	background-color: #f30014;
+	border: 1px solid #f30014;
+	color: #fefefe !important; /* 確保懸停時維持高對比白色 */
+	transform: skewX(-6deg) translateY(-3px); /* 懸停微幅升起 */
+	box-shadow: 0 8px 25px rgba(230, 0, 18, 0.6); /* 模擬高亮度 LED 光暈 */
+}
+
+/* 核心性能特別優化：當按鈕位於鈦銀背景（hero-bg-white）內時，未互動文字改為黑色 */
+.hero.hero-bg-white .btn.btn-primary {
+	color: #0f1115;
+}
+
+/* 次要按鈕：紅框紅字 + 懸停碳黑內嵌反轉 */
+.btn.btn-secondary{
+	border: 1px solid #e60012;
+	color: #e60012;
+	background-color: rgba(230, 0, 18, 0.02);
+}
+.btn.btn-secondary:hover{
+	background-color: #e60012;
+	color: #fefefe;
+	transform: skewX(-6deg) translateY(-3px);
+	box-shadow: 0 8px 20px rgba(230, 0, 18, 0.25);
+}
+.btn-group-center{ text-align: center; }
+.btn-group-center .btn{ margin-left: 12px; margin-right: 12px; }
+.btn-group-right{ text-align: right; }
+.btn-group-right .btn{ margin-left: 24px; }
+@media (max-width: 576px){
+	.btn-group-center{ display: flex; flex-direction: column; width: 240px; margin: 0 auto; }
+	.btn-group-center .btn{ margin-bottom: 24px; }
+	.btn-group-center .btn:last-child{ margin-bottom: 0; }
+}
+
+/* image-container - 懸停時觸發進氣壩動態縮放 */
+.image-container{ 
+	width: 100%; 
+	box-shadow: 0 10px 30px rgba(0,0,0,0.3); 
+	border-radius: 4px; 
+	overflow: hidden; 
+	background-color: #0a0b0e; 
+}
+.image-container:before{ content: ''; display: block; width: 100%; padding-top: 75%; }
+.image-container .image{ 
+	position: absolute; 
+	top: 0; 
+	left: 0; 
+	width: 100%; 
+	height: 100%; 
+	background-position: center; 
+	background-size: cover; 
+	background-repeat: no-repeat; 
+	transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+}
+
+/* navbar */
+.navbar{
+	height: 100px;
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 500;
+	width: 100%;
+	transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.navbar.active{
+	height: 64px;
+	border-bottom: 0px;
+	background-color: rgba(10, 11, 14, 0.96); /* 賽道碳黑 */
+	box-shadow: 0 4px 25px rgba(0,0,0,0.6);
+}
+.navbar .brand{
+	display: inline-block;
+	width: 200px;
+	height: 80px;
+	background-image: url('../images/common/logo.jpg');
+	background-size: contain;
+	background-position: center;
+	background-repeat: no-repeat;
+	text-indent: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	transition: all 0.3s;
+}
+.navbar.active .brand{ width: 160px; height: 64px; }
+.navbar .nav{ float: right; }
+.navbar .nav .nav-item{ float: left; }
+.navbar .nav .nav-link{
+	color: #fefefe;
+	display: block;
+	line-height: 24px;
+	padding: 20px 16px;
+	font-weight: 600;
+	letter-spacing: 0.5px;
+}
+
+/* 導覽列極速線條互動效果：懸停時底部滑出賽車測時線 */
+.navbar .nav .nav-link::after {
+	content: '';
+	position: absolute;
+	bottom: 12px;
+	left: 16px;
+	right: 16px;
+	height: 2px;
+	background-color: #e60012;
+	transform: scaleX(0);
+	transform-origin: right center;
+	transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.navbar .nav .nav-link:hover::after,
+.navbar .nav .nav-item.active .nav-link::after {
+	transform: scaleX(1);
+	transform-origin: left center;
+}
+.navbar .nav .nav-link:hover,
+.navbar .nav .nav-item.active .nav-link{
+	color: #e60012;
+}
+
+@media (max-width: 768px){
+	.navbar .nav{ position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: #0a0b0e; z-index: 500; display: flex; justify-content: center; flex-direction: column; opacity: 0; visibility: hidden; transition: all 0.3s; }
+	.navbar .nav.active{ opacity: 1; visibility: visible; }
+	.navbar .nav .nav-item{ float: none; }
+	.navbar .nav .nav-item .nav-link{ width: 100%; padding: 12px 16px; text-align: center; }
+	.navbar .nav .nav-link::after { display: none; }
+}
+
+/* menu-toggle - 漢堡選單動態紅化 */
+.menu-toggle{ width: 48px; height: 48px; float: right; margin-top: 8px; padding: 12px 8px; display: none; z-index: 600; }
+@media (max-width: 768px){ .menu-toggle{ display: block; } }
+.menu-toggle span{ width: 32px; height: 2px; display: block; background-color: #e60012; position: absolute; left: 50%; transform: translate(-50%,0); transition: all 0.3s; }
+.menu-toggle span:nth-child(1){ top: 12px; }
+.menu-toggle.active span:nth-child(1){ top: 50%; transform: translate(-50%,-50%) rotate(45deg); }
+.menu-toggle span:nth-child(2){ top: 22px; }
+.menu-toggle.active span:nth-child(2){ opacity: 0; }
+.menu-toggle span:nth-child(3){ top: 32px; }
+.menu-toggle.active span:nth-child(3){ top: 50%; transform: translate(-50%,-50%) rotate(-45deg); }
+
+/* hero */
+.hero{ padding-top: 140px; padding-bottom: 140px; }
+@media (max-width: 768px){ .hero{ padding-top: 80px; padding-bottom: 80px; } }
+
+/* 賽道金屬配色 */
+.hero.hero-bg-white { background-color: #edf1f5; }
+.hero.hero-bg-grey { background-color: #1a1c23; }
+
+/* jumbotron */
+.jumbotron{ border: none; padding-top: 184px; padding-bottom: 120px; background-position: center; background-size: cover; background-attachment: fixed; }
+.jumbotron .mask-dark{ background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(15,16,19,0.9) 100%); }
+.jumbotron .logo-image{ width: 320px; height: 320px; background-image: url('../images/common/logo-w.png'); background-position: center; background-size: contain; background-repeat: no-repeat; margin: 0 auto; }
+@media (max-width: 768px){ .jumbotron{ padding-top: 144px; padding-bottom: 80px; } .jumbotron .logo-image{ width: 200px; height: 200px; } }
+
+/* mask */
+.mask-dark{ position: absolute; width: 100%; height: 100%; left: 0; top: 0; background-color: rgba(10,11,14,0.75); }
+
+/* about-preview */
+@media (max-width: 768px){ .about-preview{ margin-bottom: 48px; } }
+.about-preview .title{ font-size: 34px; color: #ffffff; margin-bottom: 24px; margin-top: 40px; font-weight: 700; letter-spacing: 1px; }
+@media (max-width: 992px){ .about-preview .title{ margin-top: 0; } }
+.about-preview .para{ font-size: 16px; line-height: 32px; margin-bottom: 32px; text-align: justify; color: #cbd5e1; }
+
+/* section-intro */
+.section-intro{ text-align: center; margin-bottom: 56px; }
+.section-intro .title{ font-size: 46px; color: #0f1115; margin-bottom: 20px; font-family: 'Impact', 'Arial Black', sans-serif; letter-spacing: 2px; }
+.section-intro .para{ font-size: 16px; line-height: 28px; color: #4b5563; font-weight: 500; }
+@media (max-width: 768px){ .section-intro .title{ font-size: 32px; } }
+
+.hero-bg-grey .section-intro .title { color: #ffffff; }
+.hero-bg-grey .section-intro .para { color: #94a3b8; }
+
+/* service-item - 核心性能卡片懸停：邊框紅線破格與照片微放大 */
+@media (max-width: 768px){
+	.service-item{ margin-bottom: 48px; }
+	.service-group [class^="col-"]:last-child .service-item{ margin-bottom: 0; }
+}
+.service-item {
+	background-color: #ffffff;
+	padding: 16px;
+	border-radius: 6px;
+	box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+	border: 1px solid transparent;
+	transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.service-item:hover {
+	transform: translateY(-8px);
+	border-color: rgba(230, 0, 18, 0.2);
+	box-shadow: 0 20px 35px rgba(230, 0, 18, 0.12);
+}
+/* 卡片懸停時，內部的跑車圖片進行極速拉近放大效果 */
+.service-item:hover .image-container .image {
+	transform: scale(1.06);
+}
+.service-item .preview{ padding-top: 20px; }
+.service-item .title{ font-size: 22px; color: #0f1115; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+.service-item .subtitle{ font-size: 14px; color: #e60012; margin-bottom: 16px; font-weight: 600; }
+.service-item .para{ color: #475569; font-size: 15px; line-height: 26px; margin-bottom: 20px; height: 78px; overflow: hidden; text-align: justify; }
+
+/* reservation */
+.reservation{ background-position: center; background-size: cover; background-attachment: fixed; }
+.reservation .section-intro .title,
+.reservation .section-intro .para{ color: #fefefe; }
+.reservation .section-intro .title { text-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+
+/* menu */
+#menu.hero { background-color: #edf1f5; }
+.menu-list{ margin-bottom: 64px; }
+.menu-list:last-child{ margin-bottom: 0; }
+.menu-list .title-bar{ margin-bottom: 24px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; }
+.menu-list .title-bar:after{ content: ''; display: block; clear: both; }
+.menu-list .title-bar .title{ font-size: 24px; line-height: 40px; color: #0f1115; float: left; padding-left: 16px; font-weight: 700; }
+.menu-list .title-bar .title:before {
+	content: '';
+	display: inline-block;
+	width: 4px;
+	height: 24px;
+	background-color: #e60012;
+	position: absolute;
+	left: 0;
+	top: 50%;
+	transform: translate(0,-50%);
+}
+.menu-list .title-bar .btn{ padding-top: 6px; padding-bottom: 6px; float: right; }
+
+/* 歷代車型相簿卡片互動：點擊放大前（Fancybox）的動態高質感懸停 */
+.menu-list .list-item {
+	display: block;
+	background-color: #ffffff;
+	padding: 12px;
+	border-radius: 6px;
+	box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+	transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.menu-list .list-item:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+}
+.menu-list .list-item:hover .image-container .image {
+	transform: scale(1.05);
+}
+.menu-list .list-item .image-container{ margin-bottom: 16px; box-shadow: none; border-radius: 4px; }
+.menu-list .list-item .image-container:before{ padding-top: 100%; }
+.menu-list .list-item .title{ font-size: 18px; color: #0f1115; line-height: 24px; margin-bottom: 6px; font-weight: 700; }
+.menu-list .list-item .subtitle{ font-size: 13px; color: #e60012; font-weight: 500; }
+
+/* owl-carousel 輪播點與導航箭頭美化 */
+.owl-theme .owl-dots{ display: flex; justify-content: center; margin-top: 24px; }
+@media (max-width: 768px){ .owl-theme .owl-dots{ margin-bottom: 24px; } }
+.owl-theme button.owl-dot{ display: inline-block; vertical-align: top; width: 10px; height: 10px; border-radius: 50%; background-color: #cbd5e1; outline: none; margin: 0 5px; transition: all 0.3s; }
+/* 激活的輪播點拉長為流線型賽道線條 */
+.owl-theme button.owl-dot.active{ background-color: #e60012; width: 24px; border-radius: 5px; }
+
+.owl-theme .owl-nav{ position: absolute; top: calc((100% - 106px) / 2); width: 100%; }
+.owl-theme .owl-nav button.owl-prev,
+.owl-theme .owl-nav button.owl-next{ 
+	width: 44px; 
+	height: 44px; 
+	border-radius: 50%; 
+	background-color: #e60012 !important;
+	outline: none; 
+	color: #fff !important; 
+	box-shadow: 0 4px 12px rgba(230,0,18,0.4); 
+	position: absolute; 
+	transform: translate(0,-50%); 
+	top: 0; 
+	opacity: 0.7; 
+	transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+/* 導航按鈕懸停時輕微放大與釋放強烈紅光 */
+.owl-theme .owl-nav button.owl-prev:hover,
+.owl-theme .owl-nav button.owl-next:hover {
+	opacity: 1;
+	transform: translate(0,-50%) scale(1.1);
+	box-shadow: 0 6px 18px rgba(230,0,18,0.6);
+}
+@media (max-width: 768px){ .owl-theme .owl-nav button.owl-prev, .owl-theme .owl-nav button.owl-next{ opacity: 1; } }
+.owl-theme .owl-nav button.owl-prev{ left: -20px; }
+.owl-theme .owl-nav button.owl-next{ right: -20px; }
+
+/* contact */
+.contact-info{ padding-top: 20px; }
+.contact-info .info-item{ margin-bottom: 32px; }
+.contact-info .info-item .title{ color: #e60012; margin-bottom: 12px; font-weight: 700; font-size: 18px; letter-spacing: 1px; }
+.contact-info .info-item .title span{ display: inline-block; border-bottom: 2px solid #e60012; line-height: 36px; }
+.contact-info .info-item .info{ line-height: 32px; color: #cbd5e1; font-size: 16px; font-weight: 500; display: inline-block; }
+.contact-info .info-item .info a { color: #fff; transition: color 0.3s; }
+.contact-info .info-item .info a:hover { color: #e60012; }
+.map-container{ width: 100%; padding-top: 75%; border-radius: 6px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.4); border: 1px solid #2e323f; }
+.map-container iframe{ position: absolute; top: 0; left: 0; }
+
+/* footer */
+.footer{ background-position: center; background-size: cover; background-attachment: fixed; }
+.footer .brand{ width: 240px; height: 240px; display: block; margin: 0 auto; background-image: url('../images/common/logo-w.png'); background-position: center; background-size: contain; }
+@media (max-width: 768px){ .footer .brand{ width: 200px; height: 200px; } }
+.footer .nav{ display: flex; justify-content: center; }
+.footer .nav .nav-link{ display: block; color: #fefefe; padding: 24px; line-height: 24px; transition: all 0.3s; font-weight: 500; }
+@media (max-width: 768px){ .footer .nav .nav-link{ padding: 24px 8px; } }
+.footer .nav .nav-link:hover{ color: #e60012; }
+.footer .copyright{ background-color: #090a0c; color: #64748b; text-align: center; line-height: 24px; padding: 20px 0; font-size: 14px; border-top: 1px solid #1e293b; }
+.footer .section-intro .title, .footer .section-intro .para{ color: #fff; }
+
+/* form - 輸入框與聚焦動態 */
+.form{ max-width: 400px; margin: 0 auto; }
+.form__item{ display: flex; margin-bottom: 32px; align-items: center; }
+.form__label{ color: #fff; margin-right: 16px; font-weight: 500; }
+.form__input{ 
+	display: inline-block; 
+	flex: 1; 
+	border: 1px solid #475569; 
+	line-height: 36px; 
+	background-color: rgba(30, 41, 59, 0.4); 
+	color: #fff; 
+	border-radius: 4px; 
+	padding: 0 12px; 
+	outline: none; 
+	transition: border-color 0.4s ease, background-color 0.4s ease, box-shadow 0.4s ease;
+}
+/* 當點擊輸入框準備打字時，激發 GR 儀表板紅光提示 */
+.form__input:focus{ 
+	border: 1px solid #e60012; 
+	background-color: rgba(30, 41, 59, 0.8); 
+	box-shadow: 0 0 10px rgba(230, 0, 18, 0.4);
+}
+.form__submit{ flex: 1; }
+
+/* hidden */
+.desktop-hidden{ display: none; }
+@media (max-width: 768px){ .desktop-hidden{ display: block; } .mobile-hidden{ display: none; } }
+
+/* parallax */
+.rellax{ position: absolute; }
+@media (max-width: 1024px){ .rellax{ display: none; } }
+.parallax-1{ width: 30%; right: 0; top: -20%; }
+.parallax-2{ width: 20%; left: 0; top: -20%; }
+.parallax-3{ width: 25%; right: 0; top: -25%; }
+.parallax-4{ width: 30%; left: 0; top: 0%; }
+.parallax-5{ width: 22%; right: 0; top: -15%; }
+.parallax-6{ width: 30%; left: -10%; top: -15%; }
+.parallax-7{ width: 25%; right: 0%; bottom: 0%; }
+
+/* evaluation page (車主口碑評價頁面卡片互動優化) */
+.page-title{ padding-top: 160px; padding-bottom: 76px; border: none; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.page-title .section-intro{ margin-bottom: 0; }
+.page-title .section-intro .title, .page-title .section-intro .para{ color: #fff; }
+
+.eval-card{ 
+	padding: 0; 
+	box-shadow: 0 12px 24px rgba(0,0,0,0.12); 
+	margin-bottom: 32px; 
+	background-color: #fff; 
+	border-radius: 6px; 
+	overflow: hidden; 
+	border-top: 4px solid #e60012; 
+	transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease; 
+}
+/* 口碑卡片懸停：強烈浮空感與紅光反射 */
+.eval-card:hover { 
+	transform: translateY(-8px); 
+	box-shadow: 0 20px 40px rgba(230,0,18,0.16); 
+}
+.eval-card:hover .image {
+	transform: scale(1.04);
+}
+.eval-card .image{ display: block; width: 100%; margin-bottom: 0; transition: transform 0.5s ease; }
+.eval-card .para{ padding: 24px 20px; line-height: 28px; font-size: 15px; color: #1e293b; text-align: justify; font-weight: 500; }
+.masonry-row{ margin-left: -16px; margin-right: -16px; }
+.masonry-col{ padding-left: 16px; padding-right: 16px; width: 33.333333%; }
+@media (max-width: 768px){ .masonry-col{ width: 50%; } }
+@media (max-width: 576px){ .masonry-col{ width: 100%; } }
